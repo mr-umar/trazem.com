@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#0b0c0f">
   <title>Trazem | Inteligencia empresarial y control de riesgos en España</title>
   <meta name="description"
@@ -12,7 +12,6 @@
   <meta name="geo.region" content="ES">
   <link rel="canonical" href="https://trazem.com/">
 
-  <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://trazem.com/">
@@ -25,20 +24,18 @@
   <meta name="twitter:description"
     content="Evalúa el riesgo real de cualquier sociedad en España antes de firmar. Evita impagos, ahorra horas de investigación y decide con respaldo objetivo.">
 
-  <!-- Favicon -->
-  <link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon/logo.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+  <link rel="icon" href="/assets/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
 
-  <!-- Critical Font Preload (LCP) -->
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
+  <link rel="preload" as="fetch" href="/includes/header.html" crossorigin fetchpriority="high">
+  <link rel="preload" as="fetch" href="/includes/footer.html" crossorigin>
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/css/styles.css">
 
-  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,18 +70,18 @@
   <div id="site-header-mount"></div>
 
   <main id="contenido-principal">
-    <!-- Hero: Pure Palantir Minimalism -->
+
     <section class="hero" id="hero" aria-labelledby="hero-titulo">
       <div class="hero-media" aria-hidden="true">
         <picture>
-          <source srcset="assets/video/hero-poster.avif" type="image/avif">
-          <img class="hero-poster" src="assets/video/hero-poster.webp" alt="" width="1280" height="720"
+          <source srcset="/assets/video/hero-poster.avif" type="image/avif">
+          <img class="hero-poster" src="/assets/video/hero-poster.webp" alt="" width="1280" height="720"
             fetchpriority="high" decoding="sync">
         </picture>
         <video class="hero-video" id="hero-video" width="1280" height="720" muted loop playsinline preload="none"
           aria-hidden="true">
-          <source data-src="assets/video/hero.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
-          <source data-src="assets/video/hero.mp4" type="video/mp4">
+          <source data-src="/assets/video/hero.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+          <source data-src="/assets/video/hero.mp4" type="video/mp4">
         </video>
         <div class="hero-scrim"></div>
       </div>
@@ -115,7 +112,6 @@
       </button>
     </section>
 
-    <!-- Sistema de análisis (Light Editorial Canvas) -->
     <section class="platform-section" id="sistema" aria-labelledby="sistema-titulo">
       <div class="container">
         <h2 id="sistema-titulo" class="section-heading reveal-on-scroll">Sistema de análisis</h2>
@@ -155,7 +151,6 @@
                 <desc id="graph-svg-desc">Relación entre la sociedad objetivo, su administración, entidades vinculadas,
                   trazabilidad y señales de alerta.</desc>
 
-                <!-- Architectural grid -->
                 <g stroke="#e4e7ee" stroke-width="1">
                   <line x1="0" y1="75" x2="560" y2="75" />
                   <line x1="0" y1="150" x2="560" y2="150" />
@@ -165,7 +160,6 @@
                   <line x1="420" y1="0" x2="420" y2="300" />
                 </g>
 
-                <!-- Structural edges -->
                 <path class="graph-edge is-highlighted" data-edge="core-admin" d="M280 150 L140 75" />
                 <path class="graph-edge is-highlighted" data-edge="core-vincA" d="M280 150 L420 75" />
                 <path class="graph-edge" data-edge="core-alerta" d="M280 150 L420 225" stroke-dasharray="4 4" />
@@ -174,7 +168,6 @@
                   stroke-dasharray="3 4" />
                 <path class="graph-edge" data-edge="vincA-alerta" d="M420 75 L420 225" stroke-dasharray="3 4" />
 
-                <!-- Node: Administración -->
                 <g class="graph-node is-active" data-node="admin" tabindex="0" role="button"
                   aria-label="Inspeccionar Administración">
                   <rect class="graph-node-box" x="62" y="51" width="156" height="48" rx="2" />
@@ -182,7 +175,6 @@
                   <text class="graph-node-sub" x="76" y="88">CARGOS · PODERES</text>
                 </g>
 
-                <!-- Node: Vinculaciones -->
                 <g class="graph-node is-active" data-node="vincA" tabindex="0" role="button"
                   aria-label="Inspeccionar Vinculaciones">
                   <rect class="graph-node-box" x="342" y="51" width="156" height="48" rx="2" />
@@ -190,7 +182,6 @@
                   <text class="graph-node-sub" x="356" y="88">RED SOCIETARIA</text>
                 </g>
 
-                <!-- Node: Sociedad objetivo -->
                 <g class="graph-node is-active" data-node="core" tabindex="0" role="button"
                   aria-label="Inspeccionar Sociedad objetivo">
                   <rect class="graph-node-box" x="196" y="124" width="168" height="52" rx="2" />
@@ -198,7 +189,6 @@
                   <text class="graph-node-sub" x="212" y="163">ENTIDAD · ESPAÑA</text>
                 </g>
 
-                <!-- Node: Trazabilidad -->
                 <g class="graph-node" data-node="hist" tabindex="0" role="button"
                   aria-label="Inspeccionar Trazabilidad">
                   <rect class="graph-node-box" x="62" y="201" width="156" height="48" rx="2" />
@@ -206,7 +196,6 @@
                   <text class="graph-node-sub" x="76" y="238">HECHOS VERIFICABLES</text>
                 </g>
 
-                <!-- Node: Señales de alerta -->
                 <g class="graph-node" data-node="alerta" tabindex="0" role="button"
                   aria-label="Inspeccionar Señales de alerta">
                   <rect class="graph-node-box" x="342" y="201" width="156" height="48" rx="2" />
@@ -217,7 +206,6 @@
             </div>
 
             <div class="graph-caption">
-              <span>Esquema ilustrativo</span>
               <span class="graph-node-detail" id="graph-node-detail" aria-live="polite">Sociedad objetivo,
                 administración y entidades vinculadas.</span>
             </div>
@@ -226,49 +214,117 @@
       </div>
     </section>
 
-    <!-- Capacidades -->
     <section class="capabilities-section" id="capacidades" aria-labelledby="valor-titulo">
       <div class="container">
         <h2 id="valor-titulo" class="section-heading reveal-on-scroll">Capacidades</h2>
 
-        <ol class="value-list">
-          <li class="value-row reveal-on-scroll">
-            <div class="value-heading-group">
-              <span class="value-index">01</span>
-              <h3 class="value-title">Anticipa impagos</h3>
+        <div class="cap-showcase reveal-on-scroll" id="cap-showcase">
+          <div class="cap-bar">
+            <div class="cap-tabs" role="tablist" aria-label="Capacidades de Trazem">
+              <button type="button" class="cap-tab" id="cap-tab-0" role="tab" aria-selected="true"
+                aria-controls="cap-panel-0" data-index="0">
+                <span class="cap-tab-fill" aria-hidden="true"></span>
+                <span class="cap-tab-label">Anticipa impagos</span>
+              </button>
+              <button type="button" class="cap-tab" id="cap-tab-1" role="tab" aria-selected="false"
+                aria-controls="cap-panel-1" tabindex="-1" data-index="1">
+                <span class="cap-tab-fill" aria-hidden="true"></span>
+                <span class="cap-tab-label">Reduce horas a minutos</span>
+              </button>
+              <button type="button" class="cap-tab" id="cap-tab-2" role="tab" aria-selected="false"
+                aria-controls="cap-panel-2" tabindex="-1" data-index="2">
+                <span class="cap-tab-fill" aria-hidden="true"></span>
+                <span class="cap-tab-label">Opera con respaldo</span>
+              </button>
             </div>
-            <p class="value-description">
-              Detecta señales de alerta y estructuras de riesgo antes de firmar un contrato, cerrar un alquiler
-              comercial o conceder crédito.
-            </p>
-          </li>
 
-          <li class="value-row reveal-on-scroll">
-            <div class="value-heading-group">
-              <span class="value-index">02</span>
-              <h3 class="value-title">Reduce horas a minutos</h3>
-            </div>
-            <p class="value-description">
-              Obtén una visión clara de cualquier sociedad en España sin paralizar tu jornada con comprobaciones
-              manuales dispersas.
-            </p>
-          </li>
+            <button type="button" class="cap-toggle-btn" id="cap-toggle">Pausar</button>
+          </div>
 
-          <li class="value-row reveal-on-scroll">
-            <div class="value-heading-group">
-              <span class="value-index">03</span>
-              <h3 class="value-title">Opera con respaldo</h3>
-            </div>
-            <p class="value-description">
-              Respalda decisiones comerciales, jurídicas y de cumplimiento normativo sobre criterio objetivo y
-              verificable.
-            </p>
-          </li>
-        </ol>
+          <div class="cap-stage">
+            <article class="cap-slide is-active" id="cap-panel-0" role="tabpanel" aria-labelledby="cap-tab-0">
+              <picture>
+                <source srcset="/assets/images/cap-impagos.avif" type="image/avif">
+                <img class="cap-slide-img" src="/assets/images/cap-impagos.webp"
+                  alt="Vista aérea nocturna de un distrito financiero" width="1600" height="900" loading="lazy"
+                  decoding="async">
+              </picture>
+              <div class="cap-overlay">
+                <h3 class="cap-overlay-title">
+                  <a href="#acceso">
+                    <span>Anticipa impagos</span>
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="square" />
+                    </svg>
+                  </a>
+                </h3>
+                <p class="cap-overlay-desc">
+                  Detecta señales de alerta y estructuras de riesgo antes de firmar un contrato, cerrar un alquiler
+                  comercial o conceder crédito.
+                </p>
+              </div>
+            </article>
+
+            <article class="cap-slide" id="cap-panel-1" role="tabpanel" aria-labelledby="cap-tab-1" hidden>
+              <picture>
+                <source srcset="/assets/images/cap-velocidad.avif" type="image/avif">
+                <img class="cap-slide-img" src="/assets/images/cap-velocidad.webp"
+                  alt="Fachada arquitectónica curva de cristal y retícula geométrica" width="1600" height="900"
+                  loading="lazy" decoding="async">
+              </picture>
+              <div class="cap-overlay">
+                <h3 class="cap-overlay-title">
+                  <a href="#acceso">
+                    <span>Reduce horas a minutos</span>
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="square" />
+                    </svg>
+                  </a>
+                </h3>
+                <p class="cap-overlay-desc">
+                  Obtén una visión clara de cualquier sociedad en España sin paralizar tu jornada con comprobaciones
+                  manuales dispersas.
+                </p>
+              </div>
+            </article>
+
+            <article class="cap-slide" id="cap-panel-2" role="tabpanel" aria-labelledby="cap-tab-2" hidden>
+              <picture>
+                <source srcset="/assets/images/cap-respaldo.avif" type="image/avif">
+                <img class="cap-slide-img" src="/assets/images/cap-respaldo.webp"
+                  alt="Torres corporativas de vidrio reflejando el cielo" width="1600" height="900" loading="lazy"
+                  decoding="async">
+              </picture>
+              <div class="cap-overlay">
+                <h3 class="cap-overlay-title">
+                  <a href="#acceso">
+                    <span>Opera con respaldo</span>
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="square" />
+                    </svg>
+                  </a>
+                </h3>
+                <p class="cap-overlay-desc">
+                  Respalda decisiones comerciales, jurídicas y de cumplimiento normativo sobre criterio objetivo y
+                  verificable.
+                </p>
+              </div>
+            </article>
+
+            <button type="button" class="cap-next-btn" id="cap-next" aria-label="Siguiente capacidad">
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3.5 9H14.5M14.5 9L10 4.5M14.5 9L10 13.5" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="square" />
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Sectores -->
     <section class="sectors-section" id="sectores" aria-labelledby="sectores-titulo">
       <div class="container">
         <h2 id="sectores-titulo" class="section-heading reveal-on-scroll">Sectores</h2>
@@ -329,7 +385,6 @@
       </div>
     </section>
 
-    <!-- Cierre -->
     <section class="closing-band" id="acceso" aria-labelledby="cierre-titulo">
       <div class="container closing-inner">
         <h2 id="cierre-titulo" class="closing-heading">Evalúa antes de comprometerte.</h2>
@@ -354,8 +409,8 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="includes/layout.js" defer></script>
-  <script src="main.js" defer></script>
+  <script src="/includes/layout.js" defer></script>
+  <script src="/main.js" defer></script>
 </body>
 
 </html>

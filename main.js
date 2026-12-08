@@ -1,7 +1,5 @@
 (() => {
-  /* ========================================================================
-     1. Hero Background Video Control & Deferred Hydration (LCP + WCAG 2.2.2)
-     ======================================================================== */
+
   const heroVideo = document.getElementById("hero-video");
   const videoToggle = document.getElementById("hero-video-toggle");
 
@@ -79,9 +77,6 @@
     });
   }
 
-  /* ========================================================================
-     2. Interactive Entity Graph Explorer (#sistema)
-     ======================================================================== */
   const tabs = Array.from(document.querySelectorAll('.platform-tab[role="tab"]'));
   const panel = document.getElementById("panel-sistema");
 
@@ -185,9 +180,189 @@
     });
   }
 
-  /* ========================================================================
-     3. Mobile Horizontal Carousel for Sectores (<= 720px)
-     ======================================================================== */
+  const capShowcase = document.getElementById("cap-showcase");
+
+  if (capShowcase) {
+    const capTabs = Array.from(capShowcase.querySelectorAll('.cap-tab[role="tab"]'));
+    const capSlides = Array.from(capShowcase.querySelectorAll('.cap-slide[role="tabpanel"]'));
+    const capToggle = document.getElementById("cap-toggle");
+    const capNext = document.getElementById("cap-next");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const DURATION = 6000;
+    let currentIndex = 0;
+    let remaining = DURATION;
+    let startedAt = 0;
+    let timerId = null;
+    let manualPaused = reducedMotion.matches;
+    let hoverPaused = false;
+    let inView = false;
+
+    const updateToggleLabel = () => {
+      if (!capToggle) return;
+      capToggle.textContent = manualPaused ? "Reanudar" : "Pausar";
+    };
+
+    const clearTimer = () => {
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+    };
+
+    const shouldRun = () =>
+      !manualPaused && !hoverPaused && inView && !document.hidden && !reducedMotion.matches;
+
+    const pauseCycle = () => {
+      if (timerId !== null) {
+        remaining = Math.max(200, remaining - (Date.now() - startedAt));
+        clearTimer();
+      }
+      capShowcase.classList.add("is-paused");
+    };
+
+    const resumeCycle = () => {
+      if (!shouldRun()) {
+        capShowcase.classList.add("is-paused");
+        return;
+      }
+      capShowcase.classList.add("is-playing");
+      capShowcase.classList.remove("is-paused");
+      clearTimer();
+      startedAt = Date.now();
+      timerId = window.setTimeout(() => {
+        showSlide((currentIndex + 1) % capSlides.length, true);
+      }, remaining);
+    };
+
+    const restartAnimation = (tabEl) => {
+      const fill = tabEl.querySelector(".cap-tab-fill");
+      if (!fill) return;
+      capShowcase.classList.remove("is-playing");
+      void fill.offsetWidth;
+      if (!reducedMotion.matches) {
+        capShowcase.classList.add("is-playing");
+      }
+    };
+
+    const showSlide = (index, fromAuto = false) => {
+      currentIndex = index;
+      remaining = DURATION;
+      clearTimer();
+
+      capTabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+
+      capSlides.forEach((slide, i) => {
+        const active = i === index;
+        slide.classList.toggle("is-active", active);
+        if (active) {
+          slide.removeAttribute("hidden");
+        } else {
+          slide.setAttribute("hidden", "");
+        }
+      });
+
+      restartAnimation(capTabs[index]);
+
+      if (!fromAuto && capTabs[index]) {
+        capTabs[index].scrollIntoView({ behavior: "auto", inline: "nearest", block: "nearest" });
+      }
+
+      if (shouldRun()) {
+        resumeCycle();
+      } else {
+        capShowcase.classList.add("is-paused");
+      }
+    };
+
+    capTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => showSlide(index));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          const next = (index + 1) % capTabs.length;
+          capTabs[next].focus();
+          showSlide(next);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          const prev = (index - 1 + capTabs.length) % capTabs.length;
+          capTabs[prev].focus();
+          showSlide(prev);
+        }
+      });
+    });
+
+    if (capNext) {
+      capNext.addEventListener("click", () => {
+        showSlide((currentIndex + 1) % capSlides.length);
+      });
+    }
+
+    if (capToggle) {
+      capToggle.addEventListener("click", () => {
+        manualPaused = !manualPaused;
+        updateToggleLabel();
+        if (manualPaused) {
+          pauseCycle();
+        } else {
+          resumeCycle();
+        }
+      });
+    }
+
+    capShowcase.addEventListener("mouseenter", () => {
+      hoverPaused = true;
+      pauseCycle();
+    });
+
+    capShowcase.addEventListener("mouseleave", () => {
+      hoverPaused = false;
+      resumeCycle();
+    });
+
+    capShowcase.addEventListener("focusin", () => {
+      hoverPaused = true;
+      pauseCycle();
+    });
+
+    capShowcase.addEventListener("focusout", (event) => {
+      if (!capShowcase.contains(event.relatedTarget)) {
+        hoverPaused = false;
+        resumeCycle();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        pauseCycle();
+      } else {
+        resumeCycle();
+      }
+    });
+
+    const viewObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        inView = entry.isIntersecting;
+        if (inView) {
+          resumeCycle();
+        } else {
+          pauseCycle();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    viewObserver.observe(capShowcase);
+
+    updateToggleLabel();
+    showSlide(0, true);
+  }
+
   const sectorsCarousel = document.getElementById("sectors-carousel");
   const sectorsTrack = document.getElementById("sectors-track");
 
@@ -328,9 +503,6 @@
     syncButtons(0);
   }
 
-  /* ========================================================================
-     4. Copy Email Utility
-     ======================================================================== */
   const copyBtn = document.getElementById("copy-email-btn");
   const copyFeedback = document.getElementById("copy-feedback");
 
