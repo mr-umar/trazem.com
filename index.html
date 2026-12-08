@@ -20,10 +20,13 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Fonts (Local Preload) -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-mono-500.woff2" crossorigin>
+
+  <!-- Hero Poster Preload (LCP) -->
+  <link rel="preload" as="image" type="image/webp" href="assets/video/hero-poster.webp">
 
   <!-- Styles -->
   <link rel="stylesheet" href="styles.css">
@@ -81,8 +84,9 @@
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-titulo">
       <div class="hero-media" aria-hidden="true">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata">
-          <source src="https://assets.mixkit.co/videos/21226/21226-720.mp4" type="video/mp4">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.webp">
+          <source src="assets/video/hero-bg.mp4" type="video/mp4">
+          <source src="assets/video/hero-bg.webm" type="video/webm">
         </video>
         <div class="hero-overlay"></div>
       </div>
