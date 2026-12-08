@@ -1,17 +1,65 @@
-<header class="site-header">
-  <div class="container header-inner">
+<header class="site-header" id="site-header">
+  <div class="nav-bar">
     <a class="brand" href="index.html" aria-label="Inicio de Trazem">
       <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect width="32" height="32" fill="#0D0E12"/>
-        <path d="M6 6H26V9.5H17.75V26.5H14.25V9.5H6V6Z" fill="#FFFFFF"/>
-        <rect x="6" y="20.5" width="4.5" height="3.5" fill="#FFFFFF"/>
-        <rect x="21.5" y="20.5" width="4.5" height="3.5" fill="#FFFFFF"/>
+        <path d="M5 6H27V9.5H17.75V26.5H14.25V9.5H5V6Z" fill="currentColor"/>
+        <rect x="5" y="21" width="4.5" height="3.5" fill="currentColor"/>
+        <rect x="22.5" y="21" width="4.5" height="3.5" fill="currentColor"/>
       </svg>
-      <span>TRAZEM</span>
+      <span>Trazem</span>
     </a>
 
-    <nav class="header-actions" aria-label="Contacto principal">
-      <a class="header-contact" href="mailto:info@trazem.com">info@trazem.com</a>
-    </nav>
+    <div class="nav-controls">
+      <a class="nav-cta" href="mailto:info@trazem.com?subject=Solicitud%20de%20acceso%20-%20Trazem">Solicitar acceso</a>
+      <button type="button" class="menu-trigger" id="drawer-open" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-drawer">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<dialog class="drawer" id="nav-drawer" aria-label="Menú de navegación">
+  <div class="drawer-scroller">
+    <nav class="drawer-sheet" aria-label="Navegación">
+      <div class="drawer-top">
+        <a class="brand" href="index.html" aria-label="Inicio de Trazem">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M5 6H27V9.5H17.75V26.5H14.25V9.5H5V6Z" fill="currentColor"/>
+            <rect x="5" y="21" width="4.5" height="3.5" fill="currentColor"/>
+            <rect x="22.5" y="21" width="4.5" height="3.5" fill="currentColor"/>
+          </svg>
+          <span>Trazem</span>
+        </a>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar menú" autofocus>
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </button>
+      </div>
+
+      <ul class="drawer-links">
+        <li><a href="index.html#sistema"><span>Sistema de análisis</span><span class="drawer-links-index">01</span></a></li>
+        <li><a href="index.html#capacidades"><span>Capacidades</span><span class="drawer-links-index">02</span></a></li>
+        <li><a href="index.html#sectores"><span>Sectores</span><span class="drawer-links-index">03</span></a></li>
+        <li><a href="index.html#acceso"><span>Contacto</span><span class="drawer-links-index">04</span></a></li>
+      </ul>
+
+      <div class="drawer-footer">
+        <a class="btn-primary" href="mailto:info@trazem.com?subject=Solicitud%20de%20acceso%20-%20Trazem">
+          <span>Solicitar acceso</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </a>
+        <a class="drawer-email" href="mailto:info@trazem.com">info@trazem.com</a>
+        <div class="drawer-legal-links">
+          <a href="aviso-legal.html">Aviso legal</a>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="cookies.html">Cookies</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</dialog>
