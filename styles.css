@@ -30,20 +30,27 @@
    ========================================================================== */
 
 :root {
-  /* Palette — Light mode, high-contrast architectural */
-  --bg-canvas: #ffffff;
-  --bg-surface: #f6f7f8;
-  --bg-subtle: #eef0f3;
+  /* Palette — Light mode, frosted glass architectural */
+  --bg-canvas: #f3f6fa;
+  --bg-surface: rgba(255, 255, 255, 0.64);
+  --bg-subtle: rgba(238, 242, 248, 0.72);
+
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-hairline: rgba(13, 14, 18, 0.09);
+  --glass-shadow: 0 10px 30px rgba(13, 14, 18, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-blur: blur(16px) saturate(160%);
 
   --ink-primary: #0d0e12;
-  --ink-secondary: #434752;
-  --ink-muted: #6b707d;
+  --ink-secondary: #3f4450;
+  --ink-muted: #646a78;
 
-  --border-hairline: #dfe2e8;
+  --border-hairline: rgba(13, 14, 18, 0.1);
   --border-strong: #0d0e12;
 
-  --accent-primary: #0d0e12;
-  --accent-hover: #252830;
+  --accent-primary: rgba(13, 14, 18, 0.9);
+  --accent-hover: rgba(13, 14, 18, 0.8);
   --on-accent: #ffffff;
 
   /* Typography */
@@ -83,7 +90,11 @@ body {
   font-size: 1rem;
   line-height: 1.55;
   color: var(--ink-primary);
-  background-color: var(--bg-canvas);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(219, 230, 245, 0.75) 0%, transparent 48%),
+    radial-gradient(circle at 86% 62%, rgba(226, 234, 246, 0.7) 0%, transparent 52%),
+    linear-gradient(180deg, #f7f9fc 0%, #eef2f7 100%);
+  background-attachment: fixed;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -144,9 +155,11 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--border-hairline);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .header-inner {
@@ -226,10 +239,12 @@ a {
 .hero-overlay {
   position: absolute;
   inset: 0;
+  backdrop-filter: blur(6px) saturate(125%);
+  -webkit-backdrop-filter: blur(6px) saturate(125%);
   background:
-    linear-gradient(to right, rgba(223, 226, 232, 0.5) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(223, 226, 232, 0.5) 1px, transparent 1px),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(246, 247, 248, 0.66) 100%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(242, 246, 252, 0.56) 100%);
   background-size: 64px 64px, 64px 64px, 100% 100%;
   background-position: top center;
 }
@@ -278,12 +293,15 @@ a {
   min-height: 3.25rem;
   padding: 0.875rem 1.5rem;
   background-color: var(--accent-primary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--on-accent);
   font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  border: 1px solid var(--accent-primary);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 24px rgba(13, 14, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-sharp);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-out),
@@ -313,8 +331,12 @@ a {
 
 /* Architectural Technical Diagram (Right Column in Hero) */
 .hero-diagram {
-  border: 1px solid var(--border-hairline);
-  background-color: var(--bg-canvas);
+  border: 1px solid var(--glass-border);
+  outline: 1px solid var(--glass-hairline);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
   padding: 1.5rem;
 }
 
@@ -368,7 +390,17 @@ a {
    ========================================================================== */
 .value-section {
   padding-block: clamp(4rem, 8vw, 7rem);
-  background-color: var(--bg-canvas);
+  background: transparent;
+}
+
+.value-section .container {
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  outline: 1px solid var(--glass-hairline);
+  box-shadow: var(--glass-shadow);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
 }
 
 .section-header {
@@ -412,7 +444,7 @@ a {
 }
 
 .value-row:hover {
-  background-color: var(--bg-surface);
+  background-color: rgba(255, 255, 255, 0.55);
 }
 
 .value-heading-group {
@@ -449,9 +481,12 @@ a {
    Closing Band & Footer
    ========================================================================== */
 .closing-band {
-  background-color: var(--bg-surface);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-top: 1px solid var(--border-hairline);
   border-bottom: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   padding-block: clamp(3.5rem, 7vw, 5.5rem);
 }
 
@@ -482,7 +517,10 @@ a {
 .site-footer {
   margin-top: auto;
   padding-block: 2rem;
-  background-color: var(--bg-canvas);
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
 }
 
 .footer-inner {
@@ -535,11 +573,18 @@ a {
    ========================================================================== */
 .legal-page {
   padding-block: clamp(3rem, 7vw, 5.5rem);
-  background-color: var(--bg-canvas);
+  background: transparent;
 }
 
 .legal-container {
   max-width: 780px;
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  outline: 1px solid var(--glass-hairline);
+  box-shadow: var(--glass-shadow);
+  padding-block: clamp(2rem, 4vw, 3.25rem);
 }
 
 .legal-back {
