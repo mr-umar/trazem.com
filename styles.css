@@ -503,6 +503,86 @@ a {
   border-bottom-color: var(--ink-primary);
 }
 
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.footer-legal a {
+  color: var(--ink-muted);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.footer-legal a:hover,
+.footer-legal a[aria-current="page"] {
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Legal Pages
+   ========================================================================== */
+.legal-page {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  background-color: var(--bg-canvas);
+}
+
+.legal-container {
+  max-width: 780px;
+}
+
+.legal-back {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  margin-bottom: 2rem;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.legal-back:hover {
+  color: var(--ink-primary);
+}
+
+.legal-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.legal-section {
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.legal-section h2 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  margin-bottom: 0.75rem;
+}
+
+.legal-section p {
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  max-width: 65ch;
+}
+
+.legal-section a {
+  color: var(--ink-primary);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.legal-section a:hover {
+  border-bottom-color: var(--ink-primary);
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
