@@ -486,13 +486,6 @@ a,
   }
 }
 
-.drawer-links-index {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-
 .drawer-aside {
   display: flex;
   flex-direction: column;
@@ -717,7 +710,26 @@ a,
     animation-delay: 240ms;
   }
 
-  .hero-scroll-btn,
+  /* El botón de scroll se centra con translateX(-50%); la animación
+     genérica lo pisaba con translateY(0) y quedaba desplazado a la derecha. */
+  @keyframes hero-scroll-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 20px);
+      filter: blur(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      filter: blur(0);
+    }
+  }
+
+  .hero-scroll-btn {
+    opacity: 0;
+    animation: hero-scroll-in 950ms var(--ease-out) 580ms forwards;
+  }
+
   .hero-pause-btn {
     opacity: 0;
     animation: hero-line-in 950ms var(--ease-out) 580ms forwards;
@@ -969,6 +981,78 @@ a,
   color: var(--ink-primary);
 }
 
+@media (max-width: 960px) {
+  /* Móvil: las pestañas pasan a ser una fila compacta de chips sobre el
+     gráfico. Antes las tres filas con descripción empujaban el gráfico
+     fuera de la pantalla y al pulsar no se veía el cambio. */
+  .platform-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    gap: 0.5rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    padding-bottom: 0.25rem;
+  }
+
+  .platform-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .platform-tab {
+    flex-shrink: 0;
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sharp);
+    background-color: #ffffff;
+  }
+
+  .platform-tab:first-child {
+    padding-top: 0.625rem;
+  }
+
+  .platform-tab-body {
+    display: none;
+  }
+
+  .platform-tab-index {
+    font-size: 0.75rem;
+  }
+
+  .platform-tab-title {
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .platform-tab[aria-selected="true"] {
+    background-color: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: #ffffff;
+  }
+
+  /* El gráfico a sangre (full-bleed) y con el texto de los nodos más
+     grande, para que no se vea tan pequeño en móvil. */
+  .graph-panel {
+    margin-inline: calc(var(--gutter) * -1);
+    border-left: 0;
+    border-right: 0;
+    scroll-margin-top: 5rem;
+  }
+
+  .graph-node-label {
+    font-size: 13px;
+  }
+
+  .graph-node-sub {
+    font-size: 11px;
+  }
+}
+
 .capabilities-section {
   background-color: var(--bg-subtle);
   padding-block: clamp(5rem, 9vw, 8.5rem);
@@ -1082,19 +1166,19 @@ a,
 
 .cap-toggle-btn {
   flex-shrink: 0;
-  min-height: 2.625rem;
-  padding: 0.5rem 0.9375rem;
-  border: 1px solid var(--ink-primary);
-  border-radius: var(--radius-sharp);
+  min-height: 1.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
   background-color: transparent;
-  color: var(--ink-primary);
+  color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background-color var(--duration-fast) var(--ease-out),
-              color var(--duration-fast) var(--ease-out),
+  opacity: 0.7;
+  transition: color var(--duration-fast) var(--ease-out),
+              opacity var(--duration-fast) var(--ease-out),
               transform var(--duration-press) var(--ease-out);
 }
 
@@ -1104,8 +1188,8 @@ a,
 
 @media (hover: hover) and (pointer: fine) {
   .cap-toggle-btn:hover {
-    background-color: var(--ink-primary);
-    color: #ffffff;
+    color: var(--ink-primary);
+    opacity: 1;
   }
 }
 

@@ -142,6 +142,12 @@
         edge.classList.toggle("is-highlighted", cfg.highlightedEdges.includes(id));
         edge.classList.toggle("is-alert", cfg.alertEdges.includes(id));
       });
+
+      // En móvil el gráfico queda debajo de las pestañas: al pulsar una,
+      // llevarlo a la vista para que el cambio se vea en el momento.
+      if (window.matchMedia("(max-width: 960px)").matches) {
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     };
 
     tabs.forEach((tab, index) => {
@@ -268,8 +274,8 @@
 
       restartAnimation(capTabs[index]);
 
-      if (!fromAuto && capTabs[index]) {
-        capTabs[index].scrollIntoView({ behavior: "auto", inline: "nearest", block: "nearest" });
+      if (capTabs[index]) {
+        capTabs[index].scrollIntoView({ behavior: fromAuto ? "smooth" : "auto", inline: "nearest", block: "nearest" });
       }
 
       if (shouldRun()) {
