@@ -274,8 +274,22 @@
 
       restartAnimation(capTabs[index]);
 
-      if (capTabs[index]) {
-        capTabs[index].scrollIntoView({ behavior: fromAuto ? "smooth" : "auto", inline: "nearest", block: "nearest" });
+      // Solo desplazamiento horizontal de la tira de pestañas: el
+      // scrollIntoView anterior movía también la página en vertical y
+      // al entrar se deslizaba sola hasta esta sección.
+      const activeTab = capTabs[index];
+      if (activeTab) {
+        const strip = activeTab.closest(".cap-tabs");
+        if (strip) {
+          const stripRect = strip.getBoundingClientRect();
+          const tabRect = activeTab.getBoundingClientRect();
+          const behavior = fromAuto ? "smooth" : "auto";
+          if (tabRect.left < stripRect.left) {
+            strip.scrollBy({ left: tabRect.left - stripRect.left, behavior });
+          } else if (tabRect.right > stripRect.right) {
+            strip.scrollBy({ left: tabRect.right - stripRect.right, behavior });
+          }
+        }
       }
 
       if (shouldRun()) {
